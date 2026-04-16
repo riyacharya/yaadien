@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yaadein — Nostalgic Indian Cartoons</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --saffron: #FF6B00;
+      --gold: #FFB800;
+      --cream: #FFF8F0;
+      --deep: #1A0A00;
+      --brown: #5C2E00;
+      --teal: #007C7C;
+      --red: #C0392B;
+      --green: #27AE60;
+      --purple: #6C3483;
+      --pink: #E91E8C;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--cream);
+      color: var(--deep);
+      overflow-x: hidden;
+    }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--saffron); border-radius: 4px; }
+
+    /* ── Nav ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(26,10,0,0.96);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 5vw;
+      border-bottom: 2px solid var(--saffron);
+    }
+    .nav-logo {
+      font-size: 1.5rem; font-weight: 800;
+      color: var(--gold); letter-spacing: .03em;
+    }
+    .nav-logo span { color: var(--saffron); }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      color: #ddd; text-decoration: none; font-size: .9rem;
+      font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1A0A00 0%, #3D1800 40%, #6B2A00 70%, #1A0A00 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 60px 5vw;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 30% 50%, rgba(255,107,0,.15) 0%, transparent 60%),
+                  radial-gradient(ellipse at 70% 40%, rgba(255,184,0,.10) 0%, transparent 55%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      font-size: .8rem; letter-spacing: .3em; text-transform: uppercase;
+      color: var(--gold); font-weight: 700; margin-bottom: 20px;
+    }
+    .hero-title {
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 900; line-height: 1.05;
+      color: #fff;
+    }
+    .hero-title .accent { color: var(--saffron); }
+    .hero-sub {
+      margin-top: 24px; max-width: 560px;
+      font-size: clamp(1rem, 2vw, 1.2rem); color: #ccc; line-height: 1.7;
+    }
+    .hero-cta {
+      margin-top: 40px;
+      display: inline-block; padding: 14px 36px;
+      background: var(--saffron); color: #fff;
+      text-decoration: none; font-weight: 800; font-size: 1rem;
+      border-radius: 50px; letter-spacing: .05em; text-transform: uppercase;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(255,107,0,.4);
+    }
+    .hero-cta:hover {
+      background: var(--gold); transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(255,184,0,.5);
+    }
+    .hero-dots {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 120px;
+      background: linear-gradient(to top, var(--cream), transparent);
+    }
+    /* floating stars */
+    .star {
+      position: absolute; width: 4px; height: 4px;
+      background: var(--gold); border-radius: 50%;
+      animation: twinkle 3s infinite;
+    }
+    @keyframes twinkle {
+      0%,100% { opacity: .2; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.6); }
+    }
+
+    /* ── Section shell ── */
+    section { padding: 80px 5vw; }
+    .section-label {
+      font-size: .75rem; letter-spacing: .3em; text-transform: uppercase;
+      font-weight: 700; color: var(--saffron); margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 900;
+      line-height: 1.1; color: var(--deep);
+    }
+    .section-title .line { display: block; }
+    .divider {
+      width: 60px; height: 4px; background: var(--saffron);
+      border-radius: 2px; margin: 18px 0 40px;
+    }
+
+    /* ── Timeline ── */
+    #history { background: #fff; }
+    .timeline { position: relative; padding-left: 36px; }
+    .timeline::before {
+      content: ''; position: absolute; left: 12px; top: 0; bottom: 0;
+      width: 3px; background: linear-gradient(to bottom, var(--saffron), var(--gold));
+      border-radius: 2px;
+    }
+    .t-item {
+      position: relative; margin-bottom: 48px; cursor: pointer;
+    }
+    .t-dot {
+      position: absolute; left: -30px; top: 4px;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--saffron); border: 3px solid #fff;
+      box-shadow: 0 0 0 3px var(--saffron);
+      transition: transform .2s;
+    }
+    .t-item:hover .t-dot { transform: scale(1.3); }
+    .t-year {
+      font-size: .75rem; font-weight: 800; letter-spacing: .15em;
+      text-transform: uppercase; color: var(--saffron);
+    }
+    .t-heading { font-size: 1.15rem; font-weight: 800; margin: 4px 0; }
+    .t-desc { font-size: .92rem; color: #555; line-height: 1.6; max-width: 640px; }
+    .t-tag {
+      display: inline-block; margin-top: 8px; padding: 3px 12px;
+      font-size: .75rem; font-weight: 700; border-radius: 20px;
+      background: #FFF3E0; color: var(--saffron);
+    }
+
+    /* ── Era filter ── */
+    #shows { background: var(--cream); }
+    .era-filter {
+      display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 40px;
+    }
+    .era-btn {
+      padding: 8px 22px; border-radius: 50px; border: 2px solid transparent;
+      font-size: .85rem; font-weight: 700; cursor: pointer;
+      transition: all .2s; background: #fff; color: var(--deep);
+      box-shadow: 0 2px 8px rgba(0,0,0,.08);
+    }
+    .era-btn.active, .era-btn:hover {
+      background: var(--saffron); color: #fff; border-color: var(--saffron);
+    }
+
+    /* ── Show grid ── */
+    .show-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 28px;
+    }
+    .show-card {
+      background: #fff; border-radius: 20px; overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,.07);
+      transition: transform .25s, box-shadow .25s;
+      cursor: pointer; position: relative;
+    }
+    .show-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px rgba(0,0,0,.15);
+    }
+    .show-card[data-era="doordarshan"] { --accent: var(--teal); }
+    .show-card[data-era="cn-golden"]  { --accent: var(--red); }
+    .show-card[data-era="pogo-nick"]  { --accent: var(--purple); }
+    .show-card[data-era="homegrown"]  { --accent: var(--green); }
+
+    .card-banner {
+      height: 160px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 80%, #000), color-mix(in srgb, var(--accent) 60%, #fff));
+      position: relative;
+    }
+    .card-era-badge {
+      position: absolute; top: 12px; right: 12px;
+      padding: 4px 10px; border-radius: 20px;
+      font-size: .7rem; font-weight: 800; text-transform: uppercase;
+      background: rgba(0,0,0,.45); color: #fff; letter-spacing: .06em;
+    }
+    .card-body { padding: 20px; }
+    .card-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 6px; }
+    .card-years { font-size: .8rem; color: var(--saffron); font-weight: 700; margin-bottom: 8px; }
+    .card-desc { font-size: .88rem; color: #555; line-height: 1.55; margin-bottom: 14px; }
+    .card-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .card-tag {
+      font-size: .72rem; font-weight: 700; padding: 3px 10px;
+      border-radius: 20px; background: #F5F5F5; color: #666;
+    }
+    .card-rating {
+      position: absolute; bottom: 20px; right: 20px;
+      font-size: .8rem; font-weight: 800; color: var(--gold);
+    }
+
+    /* hidden cards for filter */
+    .show-card.hidden { display: none; }
+
+    /* ── Channels section ── */
+    #channels { background: #fff; }
+    .channels-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px;
+    }
+    .channel-card {
+      border-radius: 16px; padding: 28px 20px; text-align: center;
+      border: 2px solid #eee; transition: border-color .2s, transform .2s;
+    }
+    .channel-card:hover { border-color: var(--saffron); transform: translateY(-4px); }
+    .channel-icon { font-size: 3.5rem; margin-bottom: 12px; }
+    .channel-name { font-size: 1.1rem; font-weight: 800; margin-bottom: 8px; }
+    .channel-years { font-size: .78rem; font-weight: 700; color: var(--saffron); margin-bottom: 8px; }
+    .channel-desc { font-size: .85rem; color: #666; line-height: 1.5; }
+
+    /* ── Quote ── */
+    .quote-section {
+      background: linear-gradient(135deg, var(--deep), var(--brown));
+      color: #fff; text-align: center; padding: 80px 5vw;
+    }
+    .quote-text {
+      font-size: clamp(1.3rem, 3vw, 2.2rem); font-style: italic;
+      font-weight: 700; line-height: 1.5; max-width: 700px; margin: 0 auto 24px;
+    }
+    .quote-text .hl { color: var(--gold); }
+    .quote-attr { font-size: .9rem; color: #aaa; }
+
+    /* ── Did You Know ── */
+    #trivia { background: var(--cream); }
+    .trivia-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px;
+    }
+    .trivia-card {
+      background: #fff; border-radius: 16px; padding: 24px;
+      border-left: 4px solid var(--saffron);
+      box-shadow: 0 2px 12px rgba(0,0,0,.05);
+    }
+    .trivia-num {
+      font-size: 2rem; font-weight: 900; color: var(--saffron); opacity: .25;
+      line-height: 1; margin-bottom: 8px;
+    }
+    .trivia-text { font-size: .9rem; color: #444; line-height: 1.6; }
+
+    /* ── Modal ── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 999;
+      background: rgba(0,0,0,.7); align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: 24px; max-width: 600px; width: 100%;
+      max-height: 90vh; overflow-y: auto;
+      animation: slideUp .3s ease;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .modal-banner {
+      height: 200px; display: flex; align-items: center; justify-content: center;
+      font-size: 7rem; border-radius: 24px 24px 0 0;
+    }
+    .modal-body { padding: 28px; }
+    .modal-title { font-size: 1.6rem; font-weight: 900; margin-bottom: 6px; }
+    .modal-years { font-size: .9rem; font-weight: 700; color: var(--saffron); margin-bottom: 16px; }
+    .modal-desc { font-size: .95rem; color: #444; line-height: 1.7; margin-bottom: 20px; }
+    .modal-section-title { font-size: .8rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: .1em; color: var(--saffron); margin-bottom: 10px; }
+    .modal-fact { font-size: .9rem; color: #555; margin-bottom: 8px; padding-left: 16px;
+      position: relative; }
+    .modal-fact::before { content: '▶'; position: absolute; left: 0; color: var(--saffron); font-size: .6rem; top: 3px; }
+    .modal-close {
+      display: block; margin: 20px 28px 28px; padding: 12px;
+      text-align: center; background: var(--saffron); color: #fff;
+      border: none; border-radius: 12px; font-size: 1rem; font-weight: 700;
+      cursor: pointer; transition: background .2s;
+    }
+    .modal-close:hover { background: var(--brown); }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--deep); color: #aaa;
+      text-align: center; padding: 40px 5vw;
+    }
+    footer .logo { font-size: 1.4rem; font-weight: 800; color: var(--gold); margin-bottom: 10px; }
+    footer p { font-size: .85rem; line-height: 1.7; }
+    footer a { color: var(--saffron); text-decoration: none; }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .timeline { padding-left: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── Navigation ─── -->
+<nav>
+  <div class="nav-logo">Yaad<span>ein</span></div>
+  <ul class="nav-links">
+    <li><a href="#history">History</a></li>
+    <li><a href="#shows">Shows</a></li>
+    <li><a href="#channels">Channels</a></li>
+    <li><a href="#trivia">Trivia</a></li>
+  </ul>
+</nav>
+
+<!-- ─── Hero ─── -->
+<div class="hero" id="home">
+  <!-- stars -->
+  <div class="star" style="top:12%;left:8%;animation-delay:0s"></div>
+  <div class="star" style="top:25%;left:15%;animation-delay:.5s;width:6px;height:6px"></div>
+  <div class="star" style="top:10%;left:80%;animation-delay:1s"></div>
+  <div class="star" style="top:40%;left:90%;animation-delay:1.5s;width:6px;height:6px"></div>
+  <div class="star" style="top:70%;left:5%;animation-delay:2s"></div>
+  <div class="star" style="top:60%;left:92%;animation-delay:.3s"></div>
+  <div class="star" style="top:80%;left:70%;animation-delay:2.5s;width:3px;height:3px"></div>
+  <div class="star" style="top:20%;left:55%;animation-delay:1.2s;width:3px;height:3px"></div>
+
+  <div class="hero-eyebrow">A tribute to childhood</div>
+  <h1 class="hero-title">
+    Nostalgic<br><span class="accent">Indian Cartoons</span>
+  </h1>
+  <p class="hero-sub">
+    From Doordarshan's Saturday mornings to Cartoon Network India's golden era —
+    relive the animated shows that shaped a generation.
+  </p>
+  <a href="#shows" class="hero-cta">Explore Shows</a>
+  <div class="hero-dots"></div>
+</div>
+
+<!-- ─── History Timeline ─── -->
+<section id="history">
+  <p class="section-label">The Journey</p>
+  <h2 class="section-title">
+    <span class="line">A History of Indian</span>
+    <span class="line">Animated Television</span>
+  </h2>
+  <div class="divider"></div>
+
+  <div class="timeline">
+    <div class="t-item">
+      <div class="t-dot"></div>
+      <div class="t-year">1974</div>
+      <div class="t-heading">India's First Animated Film Airs on Doordarshan</div>
+      <div class="t-desc">
+        <em>Ek Anek Aur Ekta</em>, produced by the Films Division of India, became one of the
+        earliest animated productions shown on state television. A short educational film,
+        it used simple cel animation to convey the message of national unity.
+      </div>
+      <span class="t-tag">Doordarshan Era</span>
+    </div>
+
+    <div class="t-item">
+      <div class="t-dot"></div>
+      <div class="t-year">1984</div>
+      <div class="t-heading">Animation Makes Its Mark — Ghayab Aaya</div>
+      <div class="t-desc">
+        Doordarshan aired its first major animated show <em>Ghayab Aaya</em>, a comedy series
+        about an invisible genie. Hand-drawn with limited frames, it captivated urban children
+        glued to a single family television set.
+      </div>
+      <span class="t-tag">Doordarshan Era</span>
+    </div>
+
+    <div class="t-item">
+      <div class="t-dot"></div>
+      <div class="t-year">1989</div>
+      <div class="t-heading">The Jungle Book — Mowgli Captures Every Heart</div>
+      <div class="t-desc">
+        The NHK-produced Japanese anime adaptation of Rudyard Kipling's <em>The Jungle Book</em>
+        was dubbed in Hindi and broadcast on Doordarshan. Mowgli, Baloo, and Bagheera became
+        household names. The Hindi theme song "Jungle Jungle Baat Chali Hai" is still
+        hummed by millions.
+      </div>
+      <span class="t-tag">Doordarshan Era</span>
+    </div>
+
+    <div class="t-item">
+      <div class="t-dot"></div>
+      <div class="t-year">1992</div>
+      <div class="t-heading">Doordarshan Gets Competition — Cable TV Arrives</div>
+      <div class="t-desc">
+        The liberalisation of the Indian economy in 1991–92 opened the floodgates to
+        satellite television. Channels like Star Plus, Zee TV, and eventually MTV began
+        reaching cable households, fundamentally changing children's entertainment options.
+      </div>
+      <span class="t-tag">Cable Era Begins</span>
+    </div>
+
+    <div class="t-item">
+      <div class="t-dot"></div>
+      <div class="t-year">1995</div>
+      <div class="t-heading">Cartoon Network India Launches</div>
+      <div class="t-desc">
+        Cartoon Network officially launched in India via cable. Shows like
+        <em>Tom and Jerry</em>, <em>The Flintstones</em>, <em>Swat Kats</em>, and
+        <em>Scooby-Doo</em> became afternoon staples. The channel's iconic
+        black-and-white checkerboard logo triggered a Pavlovian excitement in every child.
+      </div>
+      <span class="t-tag">CN Golden Era</span>
+    </div>
+
+    <div class="t-item">
+      <div class="t-dot"></div>
+      <div class="t-year">1996</div>
+      <div class="t-heading">Shaktimaan — India's First Superhero</div>
+      <div class="t-desc">
+        While not a cartoon, <em>Shaktimaan</em> (1997–2005) on Doordarshan was so culturally
+        monumental for young Indians that no list is complete without it. Kids dressed as
+        Shaktimaan, believed in his powers, and the show sparked a national conversation
+        about homegrown superheroes.
+      </div>
+      <span class="t-tag">Icon of the Era</span>
+    </div>
+
+    <div class="t-item">
+      <div class="t-dot"></div>
+      <div class="t-year">2000</div>
+      <div class="t-heading">The Golden Age of CN India & Pogo</div>
+      <div class="t-desc">
+        The early 2000s saw Cartoon Network India reach peak popularity.
+        <em>Dexter's Laboratory</em>, <em>Johnny Bravo</em>, <em>The Powerpuff Girls</em>,
+        and <em>Courage the Cowardly Dog</em> became cultural touchstones.
+        Pogo launched in 2004, adding <em>Shin Chan</em> and <em>Doraemon</em>.
+      </div>
+      <span class="t-tag">Golden Age</span>
+    </div>
+
+    <div class="t-item">
+      <div class="t-dot"></div>
+      <div class="t-year">2008</div>
+      <div class="t-heading">Chhota Bheem — India's First Homegrown Animated Star</div>
+      <div class="t-desc">
+        Green Gold Animation's <em>Chhota Bheem</em> launched on Pogo and became the
+        highest-rated kids' show in India within months. It was the first truly Indian
+        original animated property to achieve massive mainstream success, spawning movies,
+        merchandise, and a dedicated fanbase.
+      </div>
+      <span class="t-tag">Homegrown Animation</span>
+    </div>
+
+    <div class="t-item">
+      <div class="t-dot"></div>
+      <div class="t-year">2012</div>
+      <div class="t-heading">The Streaming Shift Begins</div>
+      <div class="t-desc">
+        YouTube and emerging streaming platforms began drawing children away from
+        linear television. International shows with Indian dubbing flooded the market.
+        Yet the shows of the 90s and 2000s lived on in collective memory —
+        the nostalgia era had officially begun.
+      </div>
+      <span class="t-tag">Digital Era</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Shows ─── -->
+<section id="shows">
+  <p class="section-label">The Hall of Fame</p>
+  <h2 class="section-title">
+    <span class="line">Iconic Shows That</span>
+    <span class="line">Defined Childhoods</span>
+  </h2>
+  <div class="divider"></div>
+
+  <div class="era-filter">
+    <button class="era-btn active" data-filter="all">All Eras</button>
+    <button class="era-btn" data-filter="doordarshan">Doordarshan</button>
+    <button class="era-btn" data-filter="cn-golden">CN Golden Era</button>
+    <button class="era-btn" data-filter="pogo-nick">Pogo &amp; Nick</button>
+    <button class="era-btn" data-filter="homegrown">Homegrown</button>
+  </div>
+
+  <div class="show-grid" id="showGrid"></div>
+</section>
+
+<!-- ─── Channels ─── -->
+<section id="channels">
+  <p class="section-label">The Broadcasters</p>
+  <h2 class="section-title">
+    <span class="line">Channels That Raised</span>
+    <span class="line">a Generation</span>
+  </h2>
+  <div class="divider"></div>
+
+  <div class="channels-grid">
+    <div class="channel-card">
+      <div class="channel-icon">📺</div>
+      <div class="channel-name">Doordarshan</div>
+      <div class="channel-years">1959 — Present</div>
+      <div class="channel-desc">India's state broadcaster, the only TV channel for decades. DD National's Saturday/Sunday morning cartoon slots were sacred rituals for children nationwide.</div>
+    </div>
+    <div class="channel-card">
+      <div class="channel-icon">🎨</div>
+      <div class="channel-name">Cartoon Network India</div>
+      <div class="channel-years">1995 — Present</div>
+      <div class="channel-desc">Launched the golden age. Its 4–7 PM slot was the most contested window on the family TV, from Swat Kats to Dexter to Ben 10.</div>
+    </div>
+    <div class="channel-card">
+      <div class="channel-icon">🌟</div>
+      <div class="channel-name">Pogo</div>
+      <div class="channel-years">2004 — Present</div>
+      <div class="channel-desc">Turner's dedicated Indian kids channel. Home to Chhota Bheem, Doraemon Hindi dub, and a softer, more colourful aesthetic than CN.</div>
+    </div>
+    <div class="channel-card">
+      <div class="channel-icon">🎭</div>
+      <div class="channel-name">Nickelodeon India</div>
+      <div class="channel-years">1999 — Present</div>
+      <div class="channel-desc">Brought SpongeBob, Rugrats, and Hey Arnold to Indian homes. Nick India also produced original shows and adapted international formats for Indian audiences.</div>
+    </div>
+    <div class="channel-card">
+      <div class="channel-icon">⭐</div>
+      <div class="channel-name">Hungama TV</div>
+      <div class="channel-years">2004 — Present</div>
+      <div class="channel-desc">Disney's answer to Pogo and Nick. Aired the Hindi dubs of classic Disney animated series like DuckTales, Talespin, Rescue Rangers, and Gargoyles.</div>
+    </div>
+    <div class="channel-card">
+      <div class="channel-icon">🦁</div>
+      <div class="channel-name">Sony Entertainment</div>
+      <div class="channel-years">1995 — Present</div>
+      <div class="channel-desc">Aired some of the most iconic Indian animated mythology series — Little Krishna, Bal Ganesh, and Tenali Raman — introducing Indian mythology through animation.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Quote ─── -->
+<div class="quote-section">
+  <p class="quote-text">
+    "Turning on the TV after school and hearing the <span class="hl">Cartoon Network</span> jingle
+    was the best feeling in the world. Nothing has replicated it since."
+  </p>
+  <p class="quote-attr">— Every 90s–2000s Indian kid, ever</p>
+</div>
+
+<!-- ─── Trivia ─── -->
+<section id="trivia">
+  <p class="section-label">Did You Know?</p>
+  <h2 class="section-title">
+    <span class="line">Fascinating Facts</span>
+    <span class="line">About These Shows</span>
+  </h2>
+  <div class="divider"></div>
+
+  <div class="trivia-grid">
+    <div class="trivia-card">
+      <div class="trivia-num">01</div>
+      <div class="trivia-text">The Hindi dub of <strong>The Jungle Book (Mowgli)</strong> was voiced by Indian actors and its theme song "Jungle Jungle Baat Chali Hai" was composed by Vishal Bharadwaj, who later became a celebrated Bollywood director.</div>
+    </div>
+    <div class="trivia-card">
+      <div class="trivia-num">02</div>
+      <div class="trivia-text"><strong>Shin Chan's Hindi dub</strong> on Pogo was famously Indianised with local jokes, slang, and cultural references that had little to do with the original Japanese script — and Indian kids loved it.</div>
+    </div>
+    <div class="trivia-card">
+      <div class="trivia-num">03</div>
+      <div class="trivia-text"><strong>Chhota Bheem</strong> (2008) was pitched to multiple channels before Pogo finally picked it up. It went on to become the highest-rated kids' show in Indian television history at the time.</div>
+    </div>
+    <div class="trivia-card">
+      <div class="trivia-num">04</div>
+      <div class="trivia-text"><strong>Swat Kats: The Radical Squadron</strong> was actually cancelled in the US after two seasons but continued to air in India for years, where it remained far more popular than in its home country.</div>
+    </div>
+    <div class="trivia-card">
+      <div class="trivia-num">05</div>
+      <div class="trivia-text">The Indian dub of <strong>Doraemon</strong> on Hungama TV (and later Disney Channel India) ran for over a decade, making Nobita and Doraemon as well-known as any domestic Indian character.</div>
+    </div>
+    <div class="trivia-card">
+      <div class="trivia-num">06</div>
+      <div class="trivia-text"><strong>Dragon Ball Z</strong>'s Indian broadcast on Cartoon Network introduced many Indian kids to the concept of anime, though few knew the term at the time. It inspired a generation of artists and content creators.</div>
+    </div>
+    <div class="trivia-card">
+      <div class="trivia-num">07</div>
+      <div class="trivia-text"><strong>Doordarshan's animation budget</strong> in the 1980s was so constrained that many "Indian" productions were co-productions with Japanese or European studios, which is why they had a distinctive cross-cultural visual style.</div>
+    </div>
+    <div class="trivia-card">
+      <div class="trivia-num">08</div>
+      <div class="trivia-text"><strong>Little Krishna</strong> (2009) was produced with Hollywood-grade CGI by Big Animation, marking India's first foray into high-quality 3D animated original content for television.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Footer ─── -->
+<footer>
+  <div class="logo">Yaadein</div>
+  <p>
+    A love letter to the shows that woke us up on Saturday mornings.<br>
+    Built with nostalgia &amp; joy. All character names and show titles belong to their respective creators.
+  </p>
+</footer>
+
+<!-- ─── Modal ─── -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal">
+    <div class="modal-banner" id="modalBanner"></div>
+    <div class="modal-body">
+      <div class="modal-title" id="modalTitle"></div>
+      <div class="modal-years" id="modalYears"></div>
+      <div class="modal-desc" id="modalDesc"></div>
+      <div class="modal-section-title">Fun Facts</div>
+      <div id="modalFacts"></div>
+    </div>
+    <button class="modal-close" id="modalClose">Close</button>
+  </div>
+</div>
+
+<script>
+// ─── Show Data ───
+const shows = [
+  {
+    id: 1,
+    title: "The Jungle Book (Mowgli)",
+    era: "doordarshan",
+    eraLabel: "Doordarshan",
+    years: "1989 – 1994",
+    emoji: "🐻",
+    color: "#2E7D32",
+    desc: "Based on Rudyard Kipling's classic, this Japanese-animated series dubbed in Hindi became Doordarshan's most beloved cartoon. Mowgli's adventures in the jungle with Baloo, Bagheera, and Shere Khan defined Saturday mornings.",
+    tags: ["Hindi Dub", "Adventure", "Doordarshan"],
+    rating: "⭐ 9.8/10",
+    facts: [
+      "The Hindi theme song was composed by Vishal Bharadwaj.",
+      "It was a Japanese-Indian co-production by NHK and Doordarshan.",
+      "The show ran for 52 episodes and was re-aired multiple times across decades.",
+      "\"Jungle Jungle Baat Chali Hai\" became one of the most recognized jingles in India."
+    ]
+  },
+  {
+    id: 2,
+    title: "Swat Kats: The Radical Squadron",
+    era: "cn-golden",
+    eraLabel: "CN Golden Era",
+    years: "1995 – 2000s",
+    emoji: "✈️",
+    color: "#C62828",
+    desc: "Two vigilante cat pilots — T-Bone and Razor — defending Megakat City in the Turbokat jet. Cancelled in the US after two seasons, this show had an inexplicably devoted Indian fanbase and aired in India for years.",
+    tags: ["Action", "Sci-Fi", "Cult Classic"],
+    rating: "⭐ 9.5/10",
+    facts: [
+      "Produced by Hanna-Barbera, cancelled in the US after just 2 seasons.",
+      "Indian fans launched campaigns to bring back the show long before internet petitions were mainstream.",
+      "A reboot was announced by Cartoon Network but never materialised.",
+      "T-Bone and Razor remain two of the most iconic CN characters in India."
+    ]
+  },
+  {
+    id: 3,
+    title: "Dexter's Laboratory",
+    era: "cn-golden",
+    eraLabel: "CN Golden Era",
+    years: "1996 – 2003",
+    emoji: "🧪",
+    color: "#6A1B9A",
+    desc: "A boy genius with a secret laboratory hidden behind his bookshelf, constantly thwarted by his ditzy sister DeeDee. Dexter's Lab brought smart, fast-paced comedy to CN India and inspired a generation of science enthusiasts.",
+    tags: ["Comedy", "Sci-Fi", "CN Original"],
+    rating: "⭐ 9.6/10",
+    facts: [
+      "Created by Genndy Tartakovsky, who later made Samurai Jack and Primal.",
+      "DeeDee's destruction of the lab in every episode was a running gag kids never tired of.",
+      "\"WHAT ARE YOU DOING IN MY LABORATORY?\" became a playground catchphrase across India.",
+      "The show helped establish Cartoon Network as a channel for imaginative, creator-driven content."
+    ]
+  },
+  {
+    id: 4,
+    title: "The Powerpuff Girls",
+    era: "cn-golden",
+    eraLabel: "CN Golden Era",
+    years: "1998 – 2005",
+    emoji: "💥",
+    color: "#AD1457",
+    desc: "Three kindergartners made of sugar, spice, and Chemical X saving Townsville before bedtime. Blossom, Bubbles, and Buttercup were India's first true animated girl superheroes on mainstream TV.",
+    tags: ["Action", "Comedy", "Superhero"],
+    rating: "⭐ 9.4/10",
+    facts: [
+      "Created by Craig McCracken for the What a Cartoon! showcase.",
+      "Mojo Jojo's convoluted villainous speeches were a comedic highlight beloved by Indian audiences.",
+      "The show tackled themes of sexism and stereotyping in a remarkably subtle way for a kids' show.",
+      "The 2016 reboot disappointed many Indian fans who grew up with the original."
+    ]
+  },
+  {
+    id: 5,
+    title: "Courage the Cowardly Dog",
+    era: "cn-golden",
+    eraLabel: "CN Golden Era",
+    years: "1999 – 2002",
+    emoji: "🐕",
+    color: "#4527A0",
+    desc: "A frightened pink dog living with Muriel and Eustace in the middle of Nowhere, facing supernatural horrors every episode. Perhaps the darkest, most psychologically rich cartoon ever aired on Indian children's television.",
+    tags: ["Horror Comedy", "Surreal", "CN Original"],
+    rating: "⭐ 9.7/10",
+    facts: [
+      "Created by John R. Dilworth, it began as a short called \"The Chicken from Outer Space\".",
+      "Many episodes contained imagery that was genuinely disturbing — yet children watched religiously.",
+      "The show won an Annie Award and is now considered a cult classic of animation.",
+      "Muriel's kindness and Eustace's grumpiness are universally recognized by Indian millennials."
+    ]
+  },
+  {
+    id: 6,
+    title: "Johnny Bravo",
+    era: "cn-golden",
+    eraLabel: "CN Golden Era",
+    years: "1997 – 2004",
+    emoji: "💪",
+    color: "#E65100",
+    desc: "A muscle-bound, self-obsessed pretty boy who can't seem to get a date despite his stunning self-confidence. Johnny Bravo's slapstick comedy and absurdist humour made it a beloved staple of CN India's afternoon lineup.",
+    tags: ["Comedy", "Slapstick", "CN Original"],
+    rating: "⭐ 9.2/10",
+    facts: [
+      "Created by Van Partible as part of the What a Cartoon! showcase.",
+      "Johnny's catchphrase \"Do the monkey with me!\" became iconic.",
+      "The show featured numerous celebrity cameos including Donny Osmond and Adam West.",
+      "In India, Johnny Bravo became a comedic archetype — the lovably dim, vain pretty-boy."
+    ]
+  },
+  {
+    id: 7,
+    title: "Tom and Jerry",
+    era: "cn-golden",
+    eraLabel: "CN Golden Era",
+    years: "1940 – Present (India: 1995+)",
+    emoji: "🐭",
+    color: "#B71C1C",
+    desc: "The eternal cat-and-mouse chase. Tom and Jerry transcended language and culture to become the most universally loved cartoon in India — enjoyed by children and adults alike across every generation.",
+    tags: ["Classic", "Slapstick", "Timeless"],
+    rating: "⭐ 10/10",
+    facts: [
+      "Created by William Hanna and Joseph Barbera in 1940.",
+      "Over 160 original theatrical shorts were produced over seven decades.",
+      "Tom and Jerry is possibly the most watched cartoon in Indian television history.",
+      "The show requires no dialogue — perfect for a country with hundreds of languages."
+    ]
+  },
+  {
+    id: 8,
+    title: "Chhota Bheem",
+    era: "homegrown",
+    eraLabel: "Homegrown",
+    years: "2008 – Present",
+    emoji: "💪🏽",
+    color: "#2E7D32",
+    desc: "India's most successful original animated IP. Bheem, a strong boy from the village of Dholakpur, and his gang of friends solve problems with strength, wit, and laddoos. Created by Green Gold Animation.",
+    tags: ["Indian Original", "Action", "Mythology Lite"],
+    rating: "⭐ 9.0/10",
+    facts: [
+      "Created by Rajiv Chilaka and produced by Green Gold Animation, Hyderabad.",
+      "Became the highest-rated kids' show in India within months of launch.",
+      "Spawned over 20 feature films including crossovers with Krishn and other IPs.",
+      "Chhota Bheem merchandise became a multi-crore industry in India."
+    ]
+  },
+  {
+    id: 9,
+    title: "Doraemon (Hindi Dub)",
+    era: "pogo-nick",
+    eraLabel: "Pogo & Nick",
+    years: "2005 – Present",
+    emoji: "🤖",
+    color: "#0277BD",
+    desc: "A robotic cat from the future helps the hapless Nobita (Shizuka, Gian, Suneo) using futuristic gadgets from his 4D pocket. The Hindi dub became so popular that Doraemon is considered part of Indian pop culture.",
+    tags: ["Hindi Dub", "Sci-Fi", "Comedy"],
+    rating: "⭐ 9.5/10",
+    facts: [
+      "Originally a manga by Fujiko F. Fujio, first published in 1969.",
+      "The Hindi dub replaced Japanese names (e.g., Nobita remained Nobita but voice actors made it distinctly Indian).",
+      "Doraemon became one of the longest-running dubbed anime on Indian television.",
+      "The show's gadgets — Anywhere Door, Small Light, Take-copter — entered everyday Indian vocabulary."
+    ]
+  },
+  {
+    id: 10,
+    title: "Shin Chan (Hindi Dub)",
+    era: "pogo-nick",
+    eraLabel: "Pogo & Nick",
+    years: "2006 – Present",
+    emoji: "😂",
+    color: "#F57F17",
+    desc: "The rambunctious 5-year-old Shin Chan became even funnier in his Indian dub, with the voice actors improvising local jokes, regional accents, and Bollywood references — creating an entirely new comedy experience.",
+    tags: ["Hindi Dub", "Comedy", "Cult Classic"],
+    rating: "⭐ 9.3/10",
+    facts: [
+      "The Indian dub was handled by Pogo TV and became famous for its creative localisation.",
+      "Many adult Indians who grew up with the Pogo dub find the original Japanese version bland by comparison.",
+      "Shin Chan's Indian voice actors often ad-libbed, creating jokes entirely absent from the original script.",
+      "The show was briefly pulled off air in some regions due to parental complaints about its humour."
+    ]
+  },
+  {
+    id: 11,
+    title: "Dragon Ball Z",
+    era: "cn-golden",
+    eraLabel: "CN Golden Era",
+    years: "2000 – 2006 (CN India)",
+    emoji: "⚡",
+    color: "#F57F17",
+    desc: "Goku and the Z Fighters defending Earth against increasingly powerful villains in increasingly long power-up sequences. DBZ introduced anime to Indian children on a massive scale and inspired decades of fandom.",
+    tags: ["Anime", "Action", "Shonen"],
+    rating: "⭐ 9.6/10",
+    facts: [
+      "Dragon Ball Z aired on Cartoon Network India dubbed in English and later in Hindi.",
+      "The show's power level memes (\"It's over 9000!\") are universal — Indians included.",
+      "DBZ's success paved the way for more anime on Indian TV, including Pokémon and Beyblade.",
+      "Many Indian animators cite DBZ as their primary childhood inspiration."
+    ]
+  },
+  {
+    id: 12,
+    title: "Scooby-Doo",
+    era: "cn-golden",
+    eraLabel: "CN Golden Era",
+    years: "1969 – Present (India: 1995+)",
+    emoji: "🐾",
+    color: "#4CAF50",
+    desc: "Mystery Inc. — Fred, Daphne, Velma, Shaggy, and Scooby — unmasking fake monsters in their groovy van, the Mystery Machine. A cartoon so enduring it has aired continuously across every generation of Indian children.",
+    tags: ["Mystery", "Comedy", "Classic"],
+    rating: "⭐ 9.1/10",
+    facts: [
+      "Created in 1969, Scooby-Doo is one of the longest-running animated franchises.",
+      "The \"meddling kids\" format — unmasking villains — became a narrative template for countless shows.",
+      "Scooby Snacks became a household phrase even among Indian adults who never watched the show.",
+      "India has had multiple Scooby-Doo theatrical screenings over the decades."
+    ]
+  },
+  {
+    id: 13,
+    title: "Little Krishna",
+    era: "homegrown",
+    eraLabel: "Homegrown",
+    years: "2009 – 2013",
+    emoji: "🪈",
+    color: "#0D47A1",
+    desc: "A stunning 3D animated series depicting Krishna's childhood adventures in Vrindavan — fighting demons, befriending animals, and enchanting everyone with his flute. India's first high-quality CGI animated series for TV.",
+    tags: ["Indian Original", "Mythology", "CGI"],
+    rating: "⭐ 9.0/10",
+    facts: [
+      "Produced by Big Animation with Hollywood-level CGI quality for its time.",
+      "The show was dubbed in multiple Indian languages and also in English for international markets.",
+      "It was acclaimed for presenting Hindu mythology in an accessible, modern visual format.",
+      "Characters were designed in consultation with religious scholars to maintain authenticity."
+    ]
+  },
+  {
+    id: 14,
+    title: "DuckTales",
+    era: "cn-golden",
+    eraLabel: "CN Golden Era",
+    years: "1987 – 1990 (India: Hungama/DD)",
+    emoji: "🦆",
+    color: "#00796B",
+    desc: "Scrooge McDuck and his grandnephews Huey, Dewey, and Louie on treasure-hunting adventures. The classic Disney animated series aired on Doordarshan and later Hungama TV, enchanting multiple generations.",
+    tags: ["Disney", "Adventure", "Classic"],
+    rating: "⭐ 9.3/10",
+    facts: [
+      "The DuckTales theme song is universally considered one of the greatest cartoon theme songs ever made.",
+      "In India, it aired both on Doordarshan and later on Hungama TV in Hindi dub.",
+      "Scrooge's money bin became a symbol of wealth so iconic it crossed into common conversation.",
+      "The 2017 reboot was warmly received by Indian fans who grew up with the original."
+    ]
+  },
+  {
+    id: 15,
+    title: "Pokémon",
+    era: "pogo-nick",
+    eraLabel: "Pogo & Nick",
+    years: "1998 – Present (India: early 2000s)",
+    emoji: "⚡",
+    color: "#F9A825",
+    desc: "Ash and Pikachu's journey to become Pokémon Master captivated Indian children who debated team choices, traded cards in school, and dreamed of catching them all. A cultural phenomenon that defined early 2000s India.",
+    tags: ["Anime", "Adventure", "Gaming Tie-in"],
+    rating: "⭐ 9.5/10",
+    facts: [
+      "Pokémon cards became a playground currency in Indian schools in the early 2000s.",
+      "The Hindi dub maintained Ash's Hindi name and added Indian-inflected expressions.",
+      "Misty and Brock became household names despite never having spoken a word in any Indian language.",
+      "Team Rocket's \"Prepare for trouble, make it double\" catchphrase is recognizable to every Indian millennial."
+    ]
+  },
+  {
+    id: 16,
+    title: "Ninja Hattori",
+    era: "pogo-nick",
+    eraLabel: "Pogo & Nick",
+    years: "1981 – Present (India: 2000s)",
+    emoji: "🥷",
+    color: "#1A237E",
+    desc: "A young ninja Hattori and his family living in Tokyo, helping young Kenichi with his problems using ninja skills. The Indian dub gave the show a fresh comedic energy that made it uniquely beloved in India.",
+    tags: ["Hindi Dub", "Comedy", "Action"],
+    rating: "⭐ 9.0/10",
+    facts: [
+      "A Fujiko F. Fujio creation like Doraemon, sharing similar comedic DNA.",
+      "In India, Ninja Hattori aired on Hungama TV with a colourful Hindi dub.",
+      "The show's depiction of ninja life fascinated Indian children with limited exposure to Japanese culture.",
+      "Hattori's loyalty and friendship with Kenichi resonated strongly with Indian family values."
+    ]
+  }
+];
+
+// ─── Render Cards ───
+function renderCards(filter = 'all') {
+  const grid = document.getElementById('showGrid');
+  grid.innerHTML = '';
+  shows.forEach(show => {
+    const visible = filter === 'all' || show.era === filter;
+    const card = document.createElement('div');
+    card.className = 'show-card' + (visible ? '' : ' hidden');
+    card.dataset.era = show.era;
+    card.dataset.id = show.id;
+    card.innerHTML = `
+      <div class="card-banner" style="background:linear-gradient(135deg,${show.color}dd,${show.color}88)">
+        ${show.emoji}
+        <div class="card-era-badge">${show.eraLabel}</div>
+      </div>
+      <div class="card-body">
+        <div class="card-title">${show.title}</div>
+        <div class="card-years">${show.years}</div>
+        <div class="card-desc">${show.desc.slice(0, 120)}…</div>
+        <div class="card-tags">
+          ${show.tags.map(t => `<span class="card-tag">${t}</span>`).join('')}
+        </div>
+        <div class="card-rating">${show.rating}</div>
+      </div>
+    `;
+    card.addEventListener('click', () => openModal(show));
+    grid.appendChild(card);
+  });
+}
+
+// ─── Filter ───
+document.querySelectorAll('.era-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.era-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderCards(btn.dataset.filter);
+  });
+});
+
+// ─── Modal ───
+function openModal(show) {
+  document.getElementById('modalBanner').style.background =
+    `linear-gradient(135deg, ${show.color}dd, ${show.color}88)`;
+  document.getElementById('modalBanner').textContent = show.emoji;
+  document.getElementById('modalTitle').textContent = show.title;
+  document.getElementById('modalYears').textContent = show.years + ' · ' + show.eraLabel;
+  document.getElementById('modalDesc').textContent = show.desc;
+  document.getElementById('modalFacts').innerHTML =
+    show.facts.map(f => `<div class="modal-fact">${f}</div>`).join('');
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+document.getElementById('modalClose').addEventListener('click', closeModal);
+document.getElementById('modalOverlay').addEventListener('click', e => {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+});
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// ─── Init ───
+renderCards();
+
+// ─── Scroll reveal ───
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.show-card, .trivia-card, .channel-card, .t-item').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(24px)';
+  el.style.transition = 'opacity .5s ease, transform .5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
